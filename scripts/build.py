@@ -59,9 +59,8 @@ def answer(p):
 
 def why(p):
     """왜 닮았다고 하는지. 차는 이름이 곧 향이라 향수 쪽 답변만 근거로 든다."""
-    s, (k, n) = names(p["shared"]), p["rare"]
-    said = f"AI 답변의 두 제품 설명에서 겹치는 향은 {s}{is_(s)}." if p["quote"] else f"AI가 이 향수를 설명하며 {s} 향을 말했어요."
-    return f"{said} AI가 향을 설명한 향수 {n}개 중 {f'{k}개에만 있는' if k * 5 <= n else f'{k}개에 있는'} 향이에요."
+    s = names(p["shared"])
+    return f"AI 답변의 두 제품 설명에서 겹치는 향은 {s}{is_(s)}." if p["quote"] else f"AI가 이 향수를 설명하며 {s} 향을 말했어요."
 
 
 def is_(word):
@@ -116,7 +115,7 @@ def ask(q, label):
 
 def headline(d):
     f = d["facts"]
-    return f"AI가 향을 설명한 향수 {f['perfumes']}개 중 {f['overlap']}개는 집에 있는 향과 겹쳤어요."
+    return f"집에 있는 {len(f['few'])}가지만 맡아 봐도 향수 {f['perfumes']}개 중 {f['reach']}개와 향이 겹쳐요."
 
 
 def rest(d):
@@ -128,22 +127,25 @@ def discovered(d):
     """향수 답변과 집 제품 답변을 겹쳐 봐야 나오는 사실 세 가지. 숫자는 match.facts가 새 주마다 센다."""
     f, top = d["facts"], d["perfumes"][0]
     items = []
-    if f["alone"]:
-        a = f["alone"][0]
-        who = "집에 닮은 향이 없는 향수는 하나예요" if len(f["alone"]) == 1 else f"집에 닮은 향이 없는 향수는 {len(f['alone'])}개예요"
-        items.append((f"{f['overlap']}<i>/{f['perfumes']}개 향수</i>", who, f"집 제품 {f['goods']}개와 향을 맞춰 보니 {full_name(a)}{'만' if len(f['alone']) == 1 else ' 등이'} 남았어요. 나머지 {f['overlap']}개는 집에서 닮은 향을 먼저 맡아 볼 수 있어요.", a["quote"]))
-    else:
-        items.append((f"{f['overlap']}<i>/{f['perfumes']}개 향수</i>", "모든 향수가 집에 있는 향과 겹쳤어요", f"집 제품 {f['goods']}개와 향을 맞춰 봤어요.", top["perfume"]["quote"]))
+    one, *more = f["few"]
+    also_ = f"{more[0]['name']}{particle(more[0]['name'])} {more[1]['name']}"
+    q = next(p["quote"] for p in d["pairs"] if p["id"] == one["id"])
+    items.append((f"{f['reach']}<i>/{f['perfumes']}개 향수</i>", f"집에 있는 {len(f['few'])}가지와 향이 겹쳐요", f"{one['name']} 하나만으로 향수 {one['n']}개와 겹쳐요. {also_}까지 더하면 {f['reach']}개예요.", q))
     if f["say"]:
         items.append((f"{f['homely']}<i>/{f['asked']}개 답변</i>", "AI도 향수를 비누와 빨래로 설명해요", f"비누향을 물은 질문은 빼고 셌어요. 향수를 물은 답변 {f['asked']}개 중 {f['homely']}개에 비누, 빨래, 이불 같은 말이 나왔어요.", f["say"]["quote"]))
     p = top["perfume"]
-    items.append((f"{top['often']}<i>/{f['answers']}개 답변</i>", f"가장 자주 나온 향수는 {top['name']}{particle(top['name'])} 닮았어요", f"여기 있는 향수 중 {full_name(p)}{'이' if particle(full_name(p)) == '과' else '가'} 가장 많은 답변에 나왔어요. 겹치는 향은 {names(top['shared'])}{is_(names(top['shared']))}.", p["quote"]))
+    items.append((f"{top['often']}<i>/{f['answers']}개 답변</i>", f"가장 자주 나온 {p['name']}, 집에서는 {top['name']}{particle(top['name'])} 닮았어요", f"여기 있는 향수 중 {full_name(p)}{'이' if particle(full_name(p)) == '과' else '가'} 가장 많은 답변에 나왔어요. 겹치는 향은 {names(top['shared'])}{is_(names(top['shared']))}.", p["quote"]))
     lis = "".join(f"""<li><strong>{n}</strong><h3>{e(h)}</h3><p>{e(t)}</p><blockquote>“{e(q['text'])}”</blockquote><p class="from">{e(q['model'])}의 답변 · {ask(q, 'GenRank에서 질문 보기')}</p></li>""" for n, h, t, q in items)
-    return f"""<section class="more finds" id="found"><h2>향수 답변과 집 제품 답변을<br>겹쳐 보니 보였어요</h2><p class="lead">GenRank는 향수와 집 제품을 따로 물어요. 두 답변을 향으로 이어서 찾은 사실이에요. {week_ko(d['week'])}</p><ul>{lis}</ul></section>"""
+    return f"""<section class="more finds" id="found"><h2>향수 답변과 집 제품 답변을<br>겹쳐 보니 보였어요</h2><p class="lead">GenRank는 향수와 집 제품을 따로 물어요. 두 답변을 향으로 이어서 찾은 사실이에요. {week_ko(d['week'])}</p><ul>{lis}</ul><p class="note">제품과 향수를 설명한 문장에 같은 향이 하나라도 적혀 있으면 겹친다고 셌어요. 향수 {f['perfumes']}개는 AI가 향을 설명한 향수예요. 답변 {f['answers']}개는 향수를 물은 질문에 AI가 한 답이고, {f['asked']}개는 그중 비누향을 물은 질문을 뺀 수예요. 아래에서는 닮은 짝을 찾은 향수 {len(d["perfumes"])}개를 고를 수 있어요.</p></section>"""
 
 
 def read(d):
     return f"""<h2>이번 주에 읽은 질문</h2><p class="lead">질문 {len(d['questions'])}개에 AI가 답한 {d['answers']}개를 읽었어요. 누르면 GenRank의 질문 화면이 열려요. {week_ko(d['week'])}</p><ul class="asked">{''.join(f'<li><a href="{GR}/q/{s}">{e(t)}</a></li>' for s, t in d['questions'].items())}</ul>"""
+
+
+def smell(p):
+    """쿠팡 버튼보다 먼저 보이는 한 줄. 사기 전에 집에서 맡아 보는 것이 이 서비스의 약속이다."""
+    return f'<p class="first">먼저 집에서 {e(p["name"])}의 {e(names(p["shared"]))} 향을 맡아 보세요</p>' if p["quote"] else f'<p class="first">먼저 집에서 {e(p["name"])}{"을" if particle(p["name"]) == "과" else "를"} 우려 향을 맡아 보세요</p>'
 
 
 def steps(p):
@@ -172,16 +174,12 @@ def about(d):
     ] + ([("쿠팡에서 사면 수수료를 받나요?", "네. 수수료 안내가 있는 화면에서 쿠팡으로 가서 사면 쿠팡 파트너스 활동으로 수수료를 받아요. 닮은 향수를 고르는 데에는 영향을 주지 않아요.")] if PAID else [])
 
 
-def said(q):
-    return f'<blockquote>“{e(q["text"])}”</blockquote><p class="from">{e(q["model"])}의 답변 · <a href="{GR}/q/{q["slug"]}">GenRank에서 질문 보기</a></p>'
-
-
 def both(p, first):
-    """겹치는 향과 두 제품의 AI 답변을 나란히. 차는 이름이 곧 향이라 답변이 없다."""
+    """겹치는 향과 두 제품의 AI 답변, 그 답변이 나온 질문을 나란히. 차는 이름이 곧 향이라 답변이 없다."""
     f = p["perfume"]
-    mine = f"<dt>{e(p['kind'])}</dt><dd>“{e(p['quote']['text'])}”</dd>" if p["quote"] else ""
-    yours = f"<dt>향수</dt><dd>“{e(f['quote']['text'])}”</dd>"
-    return f"""<dl><dt>겹치는 향</dt><dd class="shared">{e(names(p['shared']))}<small>향수 {p['rare'][1]}개 중 {p['rare'][0]}개에{'만' if p['rare'][0] * 5 <= p['rare'][1] else ''} 있어요</small></dd>{mine + yours if first == 'home' else yours + mine}</dl>"""
+    say = lambda k, q: f'<dt>{e(k)}</dt><dd>“{e(q["text"])}”<span class="from">{e(q["model"])}의 답변 <a href="{GR}/q/{q["slug"]}">GenRank에서 질문 보기</a></span></dd>'
+    mine, yours = say(p["kind"], p["quote"]) if p["quote"] else "", say("향수", f["quote"])
+    return f"""<dl><dt>겹치는 향</dt><dd class="shared">{e(names(p['shared']))}</dd>{mine + yours if first == 'home' else yours + mine}</dl>"""
 
 
 def photos(*two):
@@ -200,15 +198,14 @@ def result(p, d):
     f = p["perfume"]
     full = full_name(f)
     pic = f"perfume-{f['id']}"
-    mine = f"<h3>{e(p['name'])}</h3>{said(p['quote'])}" if p["quote"] else ""
     q, a = f"{p['name']}{particle(p['name'])} 비슷한 향의 향수는?", answer(p)
     body = f"""<main class="result"><div class="top">{photos((p['id'], p['name']), (pic, f['name']))}<a class="back" href="../../index.html">{BACK} 다시 고르기</a></div>
 <section class="found"><h1><small>{e(p['name'])}{particle(p['name'])} 닮은 향수</small>{e(f['brand']) + '<br>' if full != f['name'] else ''}{e(f['name'])}</h1>
-{buy(f)}
+{smell(p)}{buy(f)}
 <p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div>
 {both(p, 'home')}</section>
-<section class="basis">{steps(p)}{also(p, d)}<h2>{e(q)}</h2><p>{e(a)}</p><h2>AI가 이렇게 말했어요</h2>{mine}<h3>{e(full)}</h3>{said(f['quote'])}
-<p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요.</p></section></main>"""
+<section class="basis">{steps(p)}{also(p, d)}<h2>{e(q)}</h2><p>{e(a)}</p>
+<p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요. 사진은 향을 떠올리도록 만든 이미지예요.</p></section></main>"""
     return page(f"{p['name']}{particle(p['name'])} 닮은 향수, {full} | {NAME}",
                 f"{p['name']}의 {', '.join(p['shared'])} 향을 좋아한다면 {full}. AI 답변에 적힌 향을 근거로 찾았어요.", f"p/{p['id']}/", "../../", body, pic,
                 ld(faq_ld([(q, a)]), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": NAME, "item": f"{SITE}/"}, {"@type": "ListItem", "position": 2, "name": f"{p['name']}{particle(p['name'])} 닮은 향수", "item": f"{SITE}/p/{p['id']}/"}]}) if SITE else "")
@@ -220,14 +217,13 @@ def reverse(p, d):
     f = p["perfume"]
     full, like = full_name(f), f"{p['name']}{particle(p['name'])}"
     q, a = f"{full} 향은 집에 있는 무엇과 비슷한가요?", f"{full}{'은' if particle(full) == '과' else '는'} {like} 닮았어요. {why(p)}"
-    mine = f"<h3>{e(p['name'])}</h3>{said(p['quote'])}" if p["quote"] else ""
     body = f"""<main class="result"><div class="top">{photos((f"perfume-{f['id']}", f['name']), (p['id'], p['name']))}<a class="back" href="../../index.html#perfume">{BACK} 다른 향수 보기</a></div>
 <section class="found"><h1><small>{e(full)}, 집에 있는 것 중에는</small>{e(p['name'])}{particle(p['name'])} 닮았어요</h1>
-{buy(f)}
+{smell(p)}{buy(f)}
 <p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div>
 {both(p, 'perfume')}</section>
-<section class="basis">{steps(p)}{also(p, d)}<h2>{e(q)}</h2><p>{e(a)}</p><h2>AI가 이렇게 말했어요</h2><h3>{e(full)}</h3>{said(f['quote'])}{mine}
-<p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요.</p></section></main>"""
+<section class="basis">{steps(p)}{also(p, d)}<h2>{e(q)}</h2><p>{e(a)}</p>
+<p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요. 사진은 향을 떠올리도록 만든 이미지예요.</p></section></main>"""
     return page(f"{full} 향, 집에 있는 {like} 닮았어요 | {NAME}", f"{full}, 어떤 향일까요? 집에 있는 {like} {names(p['shared'])} 향이 겹쳐요.", f"perfume/{f['id']}/", "../../", body, f"perfume-{f['id']}",
                 ld(faq_ld([(q, a)]), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": NAME, "item": f"{SITE}/"}, {"@type": "ListItem", "position": 2, "name": full, "item": f"{SITE}/perfume/{f['id']}/"}]}) if SITE else "")
 

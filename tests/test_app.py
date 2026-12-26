@@ -31,10 +31,10 @@ class T(unittest.TestCase):
         used = {q["slug"] for p in D["pairs"] + D["perfumes"] for q in (p["quote"], p["perfume"]["quote"]) if q}
         self.assertLessEqual(used, set(sum(ASK.values(), [])))
 
-    def test_rare_counts(self):
-        for p in D["pairs"] + D["perfumes"]:
-            k, n = p["rare"]
-            self.assertTrue(1 <= k <= n and n >= len(D["perfumes"]), p["name"])
+    def test_no_claim_beyond_the_quotes(self):
+        """근거 문장에 향이 있다는 것만 말한다. 다른 향수에는 없다는 말은 이 자료로 할 수 없다."""
+        for f in (ROOT / "dist").rglob("index.html"):
+            self.assertNotRegex(f.read_text("utf-8"), "개에만 있|향이 없는 향수", f)
 
     def test_api_error_is_told_on_screen(self):
         """GenRank가 500을 보내면 자료는 그대로 두고 화면에 알릴 표시를 남긴다."""
@@ -55,7 +55,8 @@ class T(unittest.TestCase):
 
     def test_facts_add_up(self):
         f = D["facts"]
-        self.assertEqual(f["overlap"] + len(f["alone"]), f["perfumes"])
+        self.assertTrue(f["few"][0]["n"] <= f["reach"] <= sum(x["n"] for x in f["few"]))
+        self.assertLessEqual(f["reach"], f["perfumes"])
         self.assertLessEqual(f["homely"], f["asked"])
         self.assertGreaterEqual(f["perfumes"], len(D["perfumes"]))
 

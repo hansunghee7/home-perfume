@@ -19,10 +19,18 @@ document.querySelectorAll('img').forEach(i => i.complete && !i.naturalWidth && i
 const week = document.body.dataset.week, days = (Date.now() - new Date(week + 'T00:00:00+09:00')) / 864e5;
 const [y, m, d] = week.split('-').map(Number);
 const old = days > 12 || 'stuck' in document.body.dataset ? `GenRank에서 새 답변을 아직 받지 못했어요. ${y}년 ${m}월 ${d}일 주 자료를 보여 드려요` : '';
-const off = '인터넷 연결이 끊겼어요. 다시 연결되면 이어서 볼 수 있어요';
+const off = '인터넷 연결이 끊겼어요. 연결되면 사진을 다시 불러와요';
 const now = () => say(navigator.onLine ? old : off);
 addEventListener('offline', now);
-addEventListener('online', now);
+addEventListener('online', () => {
+  now();
+  document.querySelectorAll('img[data-lost]').forEach(i => {  // 연결되면 못 불러온 사진을 다시 받는다
+    i.nextElementSibling.remove();
+    delete i.dataset.lost;
+    i.hidden = false;
+    i.src = i.src;
+  });
+});
 now();
 
 let slow;

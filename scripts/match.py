@@ -1,5 +1,5 @@
 """GenRank 답변(raw/*.json)에서 향 설명 문장을 찾고, 겹치는 향이 가장 많은 향수를 잇는다. 결과는 data/pairs.json."""
-import json, math, pathlib, re
+import itertools, json, math, pathlib, re
 
 from catalog import HOME, MORE, PERFUME, SCENTS
 
@@ -86,13 +86,16 @@ HOMELY = re.compile("비누|세탁|빨래|이불|침구|셔츠")
 
 def facts(per, found, goods):
     """질문 하나로는 보이지 않고, 향수 답변과 집 제품 답변을 겹쳐 봐야 나오는 숫자. 새 주마다 다시 센다."""
-    at_home = {s for _, mine in goods for s in mine}
-    alone = [f for f in found if not at_home & set(f["quote"]["scents"])]
+    # 화면에 보여 주는 근거 문장만으로 센다. 다른 답변에는 향이 더 적혀 있을 수 있어 "이만큼은 겹친다"까지만 말한다
+    near = {g["id"]: {f["id"] for f in found if set(mine) & set(f["quote"]["scents"])} for g, mine in goods}
+    names_ = {g["id"]: g["name"] for g, _ in goods}
+    few = max(itertools.combinations(near, 3), key=lambda c: len(set().union(*(near[i] for i in c))))
+    few = sorted(few, key=lambda i: -len(near[i]))
     # 비누향을 물은 질문은 비누를 말하는 것이 당연해서 뺀다
     asked = [(q, "\n".join(ls)) for q, _, _, ls in lines(per) if "비누" not in q["text"]]
     homely = [(q, t) for q, t in asked if HOMELY.search(t)]
     say = [f for f in found if HOMELY.search(f["quote"]["text"]) and "비누" not in f["quote"]["question"]]
-    return dict(perfumes=len(found), goods=len(goods), overlap=len(found) - len(alone), alone=alone,
+    return dict(perfumes=len(found), goods=len(goods), few=[dict(id=i, name=names_[i], n=len(near[i])) for i in few], reach=len(set().union(*(near[i] for i in few))),
                 answers=sum(1 for _ in lines(per)), asked=len(asked), homely=len(homely), say=min(say, key=lambda f: len(f["quote"]["text"]), default=None))
 
 
@@ -132,15 +135,12 @@ def build(raw):
         shared = [s for s in mine if s in has]
         if shared:
             back[k] = dict(good, shared=shared, perfume=f)
-    # 이 향이 함께 적힌 향수가 몇 개나 되는지: 드물수록 믿을 만한 짝이다
-    all_ = [f["quote"]["scents"] for f in {**P, **extra}.values()]
-    rare = lambda p: dict(p, rare=[sum(set(p["shared"]) <= set(s) for s in all_), len(all_)])
     often = {x[0]: mentions(x[3], per) for x in PERFUME + MORE}
     week = max(p["perfume"]["quote"]["week"] for p in pairs)
     questions = {q["slug"]: q["text"] for q, *_ in lines(home + per)}
     missing = [n for i, n, *_ in HOME if i not in {g["id"] for g, _ in goods}]
     return dict(source="GenRank.com", week=week, answers=sum(1 for _ in lines(home + per)), questions=questions, missing=missing,
-                facts=facts(per, [*P.values(), *extra.values()], goods), pairs=[rare(p) for p in pairs], perfumes=sorted((dict(rare(p), often=often[p["perfume"]["id"]]) for p in back.values()), key=lambda p: -often[p["perfume"]["id"]]))
+                facts=facts(per, [*P.values(), *extra.values()], goods), pairs=pairs, perfumes=sorted((dict(p, often=often[p["perfume"]["id"]]) for p in back.values()), key=lambda p: -often[p["perfume"]["id"]]))
 
 
 if __name__ == "__main__":
