@@ -22,7 +22,8 @@ with sync_playwright() as p:
             seen(x["name"])
             if i in (0, 2, 7, 9): g.screenshot(path=OUT / f"{tag}_r{i}.png", full_page=i == 0 and m)
             g.locator(".back").click(); g.wait_for_load_state()
-            if g.locator("input:checked").get_attribute("value") != x["id"]: bad.append((tag, x["name"], "고른 것이 남지 않음"))
+            if g.locator("input:checked").evaluate_all("a=>a.map(i=>i.value).join()") != x["id"]: bad.append((tag, x["name"], "고른 것이 남지 않음"))
+            g.locator(".row").nth(i).click()
         for i, x in enumerate(D["perfumes"]):
             f = x["perfume"]["id"]
             g.goto(home); g.locator(f'.cards a[href="perfume/{f}/index.html"]').click(); g.wait_for_load_state()
@@ -32,6 +33,33 @@ with sync_playwright() as p:
             if i in (0, 5): g.screenshot(path=OUT / f"{tag}_q{i}.png")
             g.locator(".back").click(); g.wait_for_load_state()
         g.goto(home); g.locator("#perfume").scroll_into_view_if_needed(); g.evaluate("document.querySelector('#perfume').scrollIntoView()"); g.wait_for_timeout(500); g.screenshot(path=OUT / f"{tag}_more.png"); g.locator(".cards").screenshot(path=OUT / f"{tag}_cards.png")
+        # 여러 향으로 좁히기: 하나도 안 고름 → 셋 고름 → 내 향 → 다음 향에 좋아요 → 지우기 → 다시 열면 이어짐
+        g.goto(home); g.evaluate("localStorage.clear()"); g.goto(home); g.locator(".btn").click(); g.wait_for_timeout(200)
+        if g.url != home or "골라 주세요" not in g.locator("#count").inner_text(): bad.append((tag, "안 고르고 눌렀을 때 안내가 없음"))
+        for i in (0, 8): g.locator(".row").nth(i).click()
+        g.evaluate("scrollTo(0,0)"); g.wait_for_timeout(200); g.screenshot(path=OUT / f"{tag}_picked.png"); said = g.locator("#count").inner_text()
+        g.locator(".btn").click(); g.wait_for_load_state(); seen("내 향"); g.screenshot(path=OUT / f"{tag}_mine.png"); g.screenshot(path=OUT / f"{tag}_mine_full.png", full_page=True)
+        if said not in g.locator("#many").inner_text(): bad.append((tag, "첫 화면과 내 향의 개수가 다름", said, g.locator("#many").inner_text()))
+        if g.locator("#next").is_visible():
+            with g.expect_download() as f: g.locator("#ics").click()
+            print(pathlib.Path(f.value.path()).read_text("utf-8")[:420]) if tag == "m" else None
+            n = g.locator("#log li").count(); want = g.locator("#next b").inner_text(timeout=3000); g.locator("[data-say=good]").click(); g.wait_for_timeout(700)
+            if want not in g.locator("#many").inner_text() or g.locator("#log li").count() != n + 1: bad.append((tag, "좋아요를 눌러도 좁혀지지 않음", want))
+            seen("좋아요 뒤"); g.screenshot(path=OUT / f"{tag}_mine2.png")
+        else: bad.append((tag, "다음에 맡아 볼 향이 없음"))
+        n = g.locator("#log li").count(); g.goto(home)
+        if g.locator("input:checked").count() != n or not g.locator("#again").is_visible(): bad.append((tag, "다시 열었을 때 이어지지 않음"))
+        g.screenshot(path=OUT / f"{tag}_again.png"); g.locator("#again a").click(); g.wait_for_load_state()
+        # 새 주에 첫째가 바뀐 때
+        g.evaluate("""()=>{const m=JSON.parse(localStorage['home-perfume']);const o=Object.keys(D.perfume).find(i=>i!==m.top.id);m.top={...m.top,id:o,week:'2026-12-13'};localStorage['home-perfume']=JSON.stringify(m)}"""); g.reload(); g.wait_for_timeout(200)
+        if not g.locator("#moved").is_visible(): bad.append((tag, "새 주 변화 안내가 없음"))
+        g.screenshot(path=OUT / f"{tag}_moved.png")
+        for _ in range(12):
+            if not g.locator("#log button").count(): break
+            g.locator("#log button").first.click(timeout=3000)
+        if not g.locator("#empty").is_visible() or "좋아하는 향 고르기" not in g.locator(".btn").inner_text(): bad.append((tag, "빈 화면이 아님"))
+        g.wait_for_timeout(200); seen("빈 내 향"); g.screenshot(path=OUT / f"{tag}_empty.png")
+        for k in ("perfume", "p"): g.goto((ROOT / f"dist/{k}/index.html").as_uri()); g.wait_for_timeout(200); g.screenshot(path=OUT / f"{tag}_list_{k}.png")
         # 화면이 뜻대로 안 될 때: 인터넷 끊김, 자료가 지난주에 머묾, 사진 실패, 느린 이동
         bar = g.locator(".status")
         def told(where, word):
