@@ -1,0 +1,1565 @@
+{
+ "source": "GenRank.com",
+ "week": "2026-12-20",
+ "pairs": [
+  {
+   "id": "downy",
+   "name": "다우니 실내건조 프레시 클린",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "널어 말리는 집이면 고민 없이 이 라인이라는 추천이 있고, 향 노트는 그린애플, 자스민, 머스크로 소개됩니다",
+    "scents": [
+     "사과",
+     "머스크",
+     "자스민"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "사과",
+    "머스크"
+   ],
+   "perfume": {
+    "id": "light-blue",
+    "name": "라이트 블루",
+    "brand": "돌체앤가바나",
+    "quote": {
+     "text": "시칠리아 레몬과 사과 향 위에 부드러운 시더와 머스크가 얹힌 구성으로, 데일리로 쓰기 쉬운 시트러스 향입니다.",
+     "scents": [
+      "사과",
+      "레몬",
+      "시트러스",
+      "머스크",
+      "나무"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "joy",
+    "name": "조이 바이 디올",
+    "brand": "디올",
+    "quote": {
+     "text": "밝은 장미향이 특징이며, 같은 자료에서 여름 여성 향으로 함께 추천됩니다.",
+     "scents": [
+      "장미"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "formedison",
+   "name": "폴메디슨 딥 퍼퓸 샴푸",
+   "kind": "샴푸",
+   "quote": {
+    "text": "깨끗한 비누를 연상시키는 부드러운 머스크 향이 특징입니다.",
+    "scents": [
+     "비누",
+     "머스크"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "beauty-haircare-best-general",
+    "question": "향 좋은 샴푸 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "비누"
+   ],
+   "perfume": {
+    "id": "blanche",
+    "name": "블랑쉬",
+    "brand": "바이레도",
+    "quote": {
+     "text": "바이레도 블랑쉬는 갓 세탁한 흰 셔츠나 깨끗한 호텔 침구에서 연상되는 고급스럽고 깨끗한 비누향을 지니고 있습니다.",
+     "scents": [
+      "비누",
+      "코튼"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-scent-family",
+     "question": "은은한 비누향 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "black-tea",
+   "name": "홍차",
+   "kind": "차",
+   "quote": null,
+   "shared": [
+    "홍차"
+   ],
+   "perfume": {
+    "id": "the-time",
+    "name": "더 타임",
+    "brand": "더 하우스 오브 우드",
+    "quote": {
+     "text": "차분하고 고급스러운 홍차 향",
+     "scents": [
+      "홍차"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "snuggle",
+   "name": "스너글 허거블 코튼",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "섬유유연제를 처음 고를 때 무난하게 시작하기 좋은 초고농축 코튼향이라는 평가가 있습니다.",
+    "scents": [
+     "코튼"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "코튼"
+   ],
+   "perfume": {
+    "id": "warm-cotton",
+    "name": "웜 코튼",
+    "brand": "클린",
+    "quote": {
+     "text": "Warm Cotton — 갓 세탁한 면 시트 같은 포근하고 깨끗한 향이에요.",
+     "scents": [
+      "코튼"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "hallabong",
+   "name": "살림백서 한라봉향",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "상큼한 시트러스 계열",
+    "scents": [
+     "시트러스"
+    ],
+    "model": "Naver AI Briefing",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스"
+   ],
+   "perfume": {
+    "id": "colonia",
+    "name": "콜로니아",
+    "brand": "아쿠아 디 파르마",
+    "quote": {
+     "text": "레몬과 베르가못 중심의 클래식하고 단정한 향",
+     "scents": [
+      "레몬",
+      "베르가못",
+      "시트러스"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-general",
+     "question": "남자 향수 인기 있는 거 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "kundal",
+   "name": "쿤달 베이비파우더",
+   "kind": "바디워시",
+   "quote": {
+    "text": "포근하고 깨끗한 파우더·비누향: 쿤달 베이비파우더",
+    "scents": [
+     "비누",
+     "파우더"
+    ],
+    "model": "GPT-6 Luna",
+    "slug": "beauty-bath-best-body-wash",
+    "question": "향이 오래 유지되는 바디워시 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "파우더"
+   ],
+   "perfume": {
+    "id": "lazy-sunday",
+    "name": "레이지 선데이 모닝",
+    "brand": "메종 마르지엘라",
+    "quote": {
+     "text": "향이 부드럽고 파우더리한 편이에요.",
+     "scents": [
+      "파우더"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "beauty-fragrance-best-scent-family",
+     "question": "은은한 비누향 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "cool-water",
+    "name": "쿨워터",
+    "brand": "다비도프",
+    "quote": {
+     "text": "민트와 라벤더 느낌의 청량함이 특징입니다.",
+     "scents": [
+      "라벤더",
+      "민트"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스",
+    "나무"
+   ],
+   "perfume": {
+    "id": "artisan",
+    "name": "아티산",
+    "brand": "존 바바토스",
+    "quote": {
+     "text": "상큼한 시트러스로 시작해 은은한 우디 잔향으로 끝나 부담 없이 쓰기 좋습니다.",
+     "scents": [
+      "시트러스",
+      "나무"
+     ],
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    4,
+    33
+   ]
+  },
+  {
+   "id": "green-tea",
+   "name": "녹차",
+   "kind": "차",
+   "quote": null,
+   "shared": [
+    "녹차"
+   ],
+   "perfume": {
+    "id": "green-tea",
+    "name": "그린티",
+    "brand": "엘리자베스 아덴",
+    "quote": {
+     "text": "Elizabeth Arden Green Tea — 레몬·베르가못과 녹차 느낌의 상쾌한 향이라 부담이 적어요.",
+     "scents": [
+      "레몬",
+      "베르가못",
+      "녹차",
+      "시트러스"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "figuier",
+   "name": "딥티크 휘기에",
+   "kind": "캔들",
+   "quote": {
+    "text": "휘기에(Figuier - 무화과 나무향)",
+    "scents": [
+     "무화과",
+     "나무"
+    ],
+    "model": "Gemini 3.5 Flash-Lite",
+    "slug": "home-decor-best-lighting-candle",
+    "question": "향 좋은 캔들 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "무화과",
+    "나무"
+   ],
+   "perfume": {
+    "id": "devasser",
+    "name": "디베이저",
+    "brand": "디에스앤더가",
+    "quote": {
+     "text": "갓 꺾은 무화과 나무의 풋풋한 잎사귀와 코코넛 밀크, 우디가 조화를 이루어 힙하고 감각적인 인상을 남깁니다.",
+     "scents": [
+      "무화과",
+      "나무"
+     ],
+     "model": "Google AI Overviews",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  }
+ ],
+ "perfumes": [
+  {
+   "id": "formedison",
+   "name": "폴메디슨 딥 퍼퓸 샴푸",
+   "kind": "샴푸",
+   "quote": {
+    "text": "깨끗한 비누를 연상시키는 부드러운 머스크 향이 특징입니다.",
+    "scents": [
+     "비누",
+     "머스크"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "beauty-haircare-best-general",
+    "question": "향 좋은 샴푸 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "비누"
+   ],
+   "perfume": {
+    "id": "blanche",
+    "name": "블랑쉬",
+    "brand": "바이레도",
+    "quote": {
+     "text": "바이레도 블랑쉬는 갓 세탁한 흰 셔츠나 깨끗한 호텔 침구에서 연상되는 고급스럽고 깨끗한 비누향을 지니고 있습니다.",
+     "scents": [
+      "비누",
+      "코튼"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-scent-family",
+     "question": "은은한 비누향 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스",
+    "나무"
+   ],
+   "perfume": {
+    "id": "bleu",
+    "name": "블루 드 샤넬",
+    "brand": "샤넬",
+    "quote": {
+     "text": "레몬, 민트 등 시트러스로 시작해 샌달우드, 베티버, 시더 등 우디 베이스로 이어지는 향입니다",
+     "scents": [
+      "레몬",
+      "시트러스",
+      "민트",
+      "나무"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    4,
+    33
+   ]
+  },
+  {
+   "id": "kundal",
+   "name": "쿤달 베이비파우더",
+   "kind": "바디워시",
+   "quote": {
+    "text": "포근하고 깨끗한 파우더·비누향: 쿤달 베이비파우더",
+    "scents": [
+     "비누",
+     "파우더"
+    ],
+    "model": "GPT-6 Luna",
+    "slug": "beauty-bath-best-body-wash",
+    "question": "향이 오래 유지되는 바디워시 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "파우더"
+   ],
+   "perfume": {
+    "id": "lazy-sunday",
+    "name": "레이지 선데이 모닝",
+    "brand": "메종 마르지엘라",
+    "quote": {
+     "text": "향이 부드럽고 파우더리한 편이에요.",
+     "scents": [
+      "파우더"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "beauty-fragrance-best-scent-family",
+     "question": "은은한 비누향 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "나무"
+   ],
+   "perfume": {
+    "id": "santal",
+    "name": "상탈 33",
+    "brand": "르 라보",
+    "quote": {
+     "text": "샌달우드를 중심으로 한 독특하고 개성 있는 우디 향",
+     "scents": [
+      "나무"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-general",
+     "question": "남자 향수 인기 있는 거 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "snuggle",
+   "name": "스너글 허거블 코튼",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "섬유유연제를 처음 고를 때 무난하게 시작하기 좋은 초고농축 코튼향이라는 평가가 있습니다.",
+    "scents": [
+     "코튼"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "코튼"
+   ],
+   "perfume": {
+    "id": "warm-cotton",
+    "name": "웜 코튼",
+    "brand": "클린",
+    "quote": {
+     "text": "Warm Cotton — 갓 세탁한 면 시트 같은 포근하고 깨끗한 향이에요.",
+     "scents": [
+      "코튼"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "portrait",
+    "name": "포트레이트 오브 어 레이디",
+    "brand": "프레데릭 말",
+    "quote": {
+     "text": "포트레이트 오브 어 레이디는 묵직하면서도 우아한 장미 향에 스파이시함이 느껴져 깊이 있는 존재감을 선사합니다.",
+     "scents": [
+      "장미"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "kundal",
+   "name": "쿤달 베이비파우더",
+   "kind": "바디워시",
+   "quote": {
+    "text": "포근하고 깨끗한 파우더·비누향: 쿤달 베이비파우더",
+    "scents": [
+     "비누",
+     "파우더"
+    ],
+    "model": "GPT-6 Luna",
+    "slug": "beauty-bath-best-body-wash",
+    "question": "향이 오래 유지되는 바디워시 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "파우더"
+   ],
+   "perfume": {
+    "id": "fleur-de-peau",
+    "name": "플레르 드 뽀",
+    "brand": "딥티크",
+    "quote": {
+     "text": "포근한 파우더리함과 센슈얼한 머스크가 어우러져 마치 본인의 체온과 자연스럽게 섞이는 듯한 고급스러운 살냄새를 냅니다.",
+     "scents": [
+      "머스크",
+      "파우더"
+     ],
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "beauty-fragrance-best-seasonal-fragrance-2",
+     "question": "겨울에 어울리는 따뜻한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스",
+    "나무"
+   ],
+   "perfume": {
+    "id": "explorer",
+    "name": "익스플로러",
+    "brand": "몽블랑",
+    "quote": {
+     "text": "익스플로러 EDP — 베르가못·우디·레더 느낌의 차분한 향.",
+     "scents": [
+      "베르가못",
+      "나무",
+      "시트러스"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "beauty-fragrance-best-general",
+     "question": "남자 향수 인기 있는 거 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    4,
+    33
+   ]
+  },
+  {
+   "id": "downy",
+   "name": "다우니 실내건조 프레시 클린",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "널어 말리는 집이면 고민 없이 이 라인이라는 추천이 있고, 향 노트는 그린애플, 자스민, 머스크로 소개됩니다",
+    "scents": [
+     "사과",
+     "머스크",
+     "자스민"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "사과",
+    "머스크"
+   ],
+   "perfume": {
+    "id": "light-blue",
+    "name": "라이트 블루",
+    "brand": "돌체앤가바나",
+    "quote": {
+     "text": "시칠리아 레몬과 사과 향 위에 부드러운 시더와 머스크가 얹힌 구성으로, 데일리로 쓰기 쉬운 시트러스 향입니다.",
+     "scents": [
+      "사과",
+      "레몬",
+      "시트러스",
+      "머스크",
+      "나무"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "cool-water",
+    "name": "쿨워터",
+    "brand": "다비도프",
+    "quote": {
+     "text": "민트와 라벤더 느낌의 청량함이 특징입니다.",
+     "scents": [
+      "라벤더",
+      "민트"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스",
+    "나무"
+   ],
+   "perfume": {
+    "id": "artisan",
+    "name": "아티산",
+    "brand": "존 바바토스",
+    "quote": {
+     "text": "상큼한 시트러스로 시작해 은은한 우디 잔향으로 끝나 부담 없이 쓰기 좋습니다.",
+     "scents": [
+      "시트러스",
+      "나무"
+     ],
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    4,
+    33
+   ]
+  },
+  {
+   "id": "downy",
+   "name": "다우니 실내건조 프레시 클린",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "널어 말리는 집이면 고민 없이 이 라인이라는 추천이 있고, 향 노트는 그린애플, 자스민, 머스크로 소개됩니다",
+    "scents": [
+     "사과",
+     "머스크",
+     "자스민"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "자스민"
+   ],
+   "perfume": {
+    "id": "chance",
+    "name": "샹스 오 땅드르",
+    "brand": "샤넬",
+    "quote": {
+     "text": "자몽과 자스민 노트로 산뜻하고 깔끔한 느낌을 줍니다.",
+     "scents": [
+      "자스민"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "sauvage",
+    "name": "소바쥬 엘릭서",
+    "brand": "디올",
+    "quote": {
+     "text": "소바쥬 엘릭서 — 스파이시한 자몽과 라벤더, 우디 향.",
+     "scents": [
+      "라벤더",
+      "나무"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "libre",
+    "name": "리브르 인텐스",
+    "brand": "입생로랑",
+    "quote": {
+     "text": "리브르 인텐스 — 오렌지 블라썸·라벤더에 따뜻한 바닐라 느낌.",
+     "scents": [
+      "라벤더",
+      "바닐라"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "miss-dior",
+    "name": "미스 디올 블루밍 부케",
+    "brand": "디올",
+    "quote": {
+     "text": "잔잔한 작약과 장미향, 화이트 머스크가 어우러져 사랑스럽고 화사한 분위기를 내는 입문용 베스트셀러입니다.",
+     "scents": [
+      "머스크",
+      "장미"
+     ],
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "downy",
+   "name": "다우니 실내건조 프레시 클린",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "널어 말리는 집이면 고민 없이 이 라인이라는 추천이 있고, 향 노트는 그린애플, 자스민, 머스크로 소개됩니다",
+    "scents": [
+     "사과",
+     "머스크",
+     "자스민"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "사과"
+   ],
+   "perfume": {
+    "id": "layton",
+    "name": "레이튼",
+    "brand": "퍼퓸 드 말리",
+    "quote": {
+     "text": "사과, 라벤더, 바닐라, 핑거아몬드, 우디 노트",
+     "scents": [
+      "사과",
+      "라벤더",
+      "바닐라",
+      "나무"
+     ],
+     "model": "Gemini 3.5 Flash-Lite",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    2,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "joy",
+    "name": "조이 바이 디올",
+    "brand": "디올",
+    "quote": {
+     "text": "밝은 장미향이 특징이며, 같은 자료에서 여름 여성 향으로 함께 추천됩니다.",
+     "scents": [
+      "장미"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "black-tea",
+   "name": "홍차",
+   "kind": "차",
+   "quote": null,
+   "shared": [
+    "홍차"
+   ],
+   "perfume": {
+    "id": "the-time",
+    "name": "더 타임",
+    "brand": "더 하우스 오브 우드",
+    "quote": {
+     "text": "차분하고 고급스러운 홍차 향",
+     "scents": [
+      "홍차"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "hallabong",
+   "name": "살림백서 한라봉향",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "상큼한 시트러스 계열",
+    "scents": [
+     "시트러스"
+    ],
+    "model": "Naver AI Briefing",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스"
+   ],
+   "perfume": {
+    "id": "colonia",
+    "name": "콜로니아",
+    "brand": "아쿠아 디 파르마",
+    "quote": {
+     "text": "레몬과 베르가못 중심의 클래식하고 단정한 향",
+     "scents": [
+      "레몬",
+      "베르가못",
+      "시트러스"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-general",
+     "question": "남자 향수 인기 있는 거 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "green-tea",
+   "name": "녹차",
+   "kind": "차",
+   "quote": null,
+   "shared": [
+    "녹차"
+   ],
+   "perfume": {
+    "id": "green-tea",
+    "name": "그린티",
+    "brand": "엘리자베스 아덴",
+    "quote": {
+     "text": "Elizabeth Arden Green Tea — 레몬·베르가못과 녹차 느낌의 상쾌한 향이라 부담이 적어요.",
+     "scents": [
+      "레몬",
+      "베르가못",
+      "녹차",
+      "시트러스"
+     ],
+     "model": "GPT-6 Luna",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "figuier",
+   "name": "딥티크 휘기에",
+   "kind": "캔들",
+   "quote": {
+    "text": "휘기에(Figuier - 무화과 나무향)",
+    "scents": [
+     "무화과",
+     "나무"
+    ],
+    "model": "Gemini 3.5 Flash-Lite",
+    "slug": "home-decor-best-lighting-candle",
+    "question": "향 좋은 캔들 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "무화과",
+    "나무"
+   ],
+   "perfume": {
+    "id": "devasser",
+    "name": "디베이저",
+    "brand": "디에스앤더가",
+    "quote": {
+     "text": "갓 꺾은 무화과 나무의 풋풋한 잎사귀와 코코넛 밀크, 우디가 조화를 이루어 힙하고 감각적인 인상을 남깁니다.",
+     "scents": [
+      "무화과",
+      "나무"
+     ],
+     "model": "Google AI Overviews",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "mon-guerlain",
+    "name": "몽 겔랑",
+    "brand": "겔랑",
+    "quote": {
+     "text": "라벤더·바닐라 계열로 단정하고 포근한 잔향을 원할 때 잘 맞습니다.",
+     "scents": [
+      "라벤더",
+      "바닐라"
+     ],
+     "model": "Google AI Overviews",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "persil",
+   "name": "퍼실 마이크로 효소 디스크",
+   "kind": "세탁세제",
+   "quote": {
+    "text": "세 제품 모두 일반·드럼 세탁기 겸용이며, 카포드는 항균 효과를 내세우고 퍼실은 라벤더 향이 특징입니다.",
+    "scents": [
+     "라벤더"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "home-cleaning-best-laundry-detergent",
+    "question": "캡슐 세탁세제 좋은 거 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "라벤더"
+   ],
+   "perfume": {
+    "id": "le-male",
+    "name": "르 말",
+    "brand": "장 폴 고티에",
+    "quote": {
+     "text": "라벤더, 바닐라, 샌달우드, 앰버 등이 들어간 향으로, 바닐라와 앰버 계열이라 비교적 오래 가는 편입니다.",
+     "scents": [
+      "라벤더",
+      "바닐라",
+      "나무"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    6,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "eau-rose",
+    "name": "오로즈",
+    "brand": "딥티크",
+    "quote": {
+     "text": "오로즈 EDP는 우아하고 고급진 생장미향으로, EDP가 EDT보다 진하고 묵직하여 더 오래가는 편입니다.",
+     "scents": [
+      "장미"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-perfume-types",
+     "question": "향이 오래가는 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "pigeon",
+   "name": "피죤 레귤러 핑크로즈",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "피죤 레귤러 핑크로즈는 대용량 섬유유연제로 박스째 쟁여 두는 집에 맞고, 은은하게 오래가는 장미향이라는 평이 있습니다.",
+    "scents": [
+     "장미"
+    ],
+    "model": "Claude Haiku 5.5",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "장미"
+   ],
+   "perfume": {
+    "id": "oud-palao",
+    "name": "우드 팔라오",
+    "brand": "딥티크",
+    "quote": {
+     "text": "우드 향을 부드럽게 입문할 수 있는 제품으로, 장미와 바닐라가 어우러집니다.",
+     "scents": [
+      "장미",
+      "바닐라"
+     ],
+     "model": "Claude Haiku 5.5",
+     "slug": "beauty-fragrance-best-niche-fragrance",
+     "question": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    5,
+    33
+   ]
+  },
+  {
+   "id": "hallabong",
+   "name": "살림백서 한라봉향",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "상큼한 시트러스 계열",
+    "scents": [
+     "시트러스"
+    ],
+    "model": "Naver AI Briefing",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스"
+   ],
+   "perfume": {
+    "id": "polo-blue",
+    "name": "폴로 블루",
+    "brand": "랄프로렌",
+    "quote": {
+     "text": "오렌지·베르가못·파인애플",
+     "scents": [
+      "베르가못",
+      "시트러스"
+     ],
+     "model": "Naver AI Tab",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "hallabong",
+   "name": "살림백서 한라봉향",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "상큼한 시트러스 계열",
+    "scents": [
+     "시트러스"
+    ],
+    "model": "Naver AI Briefing",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스"
+   ],
+   "perfume": {
+    "id": "bergamote",
+    "name": "베르가못 22",
+    "brand": "르 라보",
+    "quote": {
+     "text": "베르가못의 시원하고 쌉싸름한 시트러스가 중심이며, 아침 공기 같은 맑고 세련된 분위기를 줍니다.",
+     "scents": [
+      "베르가못",
+      "시트러스"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "hallabong",
+   "name": "살림백서 한라봉향",
+   "kind": "섬유유연제",
+   "quote": {
+    "text": "상큼한 시트러스 계열",
+    "scents": [
+     "시트러스"
+    ],
+    "model": "Naver AI Briefing",
+    "slug": "home-cleaning-best-fabric-softener",
+    "question": "향 오래가는 섬유유연제 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "시트러스"
+   ],
+   "perfume": {
+    "id": "virgin-island",
+    "name": "버진 아일랜드 워터",
+    "brand": "크리드",
+    "quote": {
+     "text": "라임과 베르가못으로 시원하게 시작하며 코코넛이 더해져 카리브해 휴양지 같은 이국적인 분위기를 연출합니다.",
+     "scents": [
+      "베르가못",
+      "시트러스"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "나무"
+   ],
+   "perfume": {
+    "id": "terre",
+    "name": "떼르 데르메스",
+    "brand": "에르메스",
+    "quote": {
+     "text": "쌉싸름한 향과 마른 나무의 느낌이 특징입니다.",
+     "scents": [
+      "나무"
+     ],
+     "model": "Naver AI Tab",
+     "slug": "perfumes-someone-buying-first-fragrance-ko",
+     "question": "향수 입문자에게 좋은 향수는?",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  },
+  {
+   "id": "aesop",
+   "name": "이솝 레저렉션 핸드워시",
+   "kind": "핸드워시",
+   "quote": {
+    "text": "레저렉션 아로마틱 핸드 워시는 시트러스와 우디 계열의 향이 특징이에요",
+    "scents": [
+     "시트러스",
+     "나무"
+    ],
+    "model": "Naver AI Tab",
+    "slug": "beauty-bath-best-general",
+    "question": "바디케어 브랜드 추천해 줘",
+    "week": "2026-12-20"
+   },
+   "shared": [
+    "나무"
+   ],
+   "perfume": {
+    "id": "orange-bitters",
+    "name": "오렌지 비터스",
+    "brand": "조 말론 런던",
+    "quote": {
+     "text": "오렌지의 상큼함과 샌달우드, 앰버의 따뜻한 잔향 대비",
+     "scents": [
+      "나무"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-seasonal-fragrance-2",
+     "question": "겨울에 어울리는 따뜻한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   },
+   "rare": [
+    11,
+    33
+   ]
+  }
+ ],
+ "new": []
+}

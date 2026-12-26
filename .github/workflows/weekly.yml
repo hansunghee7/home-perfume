@@ -1,0 +1,41 @@
+name: weekly
+on:
+  schedule: [{cron: "40 1 * * 2-4"}]
+  workflow_dispatch:
+  push: {branches: [main]}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: site}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    env: {SITE_URL: "https://simplifier.co.kr/home-perfume"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/configure-pages@v5
+      - if: github.event_name != 'push'
+        run: python scripts/fetch.py
+        env: {GENRANK_API_KEY: "${{ secrets.GENRANK_API_KEY }}"}
+      - id: c
+        run: git diff --quiet data || echo new=1 >> "$GITHUB_OUTPUT"
+      - run: python scripts/build.py
+      # 새 답변에는 글꼴에 없는 글자가 있을 수 있어 새 주에만 글꼴을 다시 만든다
+      - if: steps.c.outputs.new
+        run: |
+          pip install -q fonttools brotli
+          mkdir -p "$FONT_DIR"
+          curl -sfL -o "$FONT_DIR/NotoSerifKR-VF.ttf" "https://github.com/google/fonts/raw/main/ofl/notoserifkr/NotoSerifKR%5Bwght%5D.ttf"
+          curl -sfL -o "$FONT_DIR/NotoSansKR-VF.ttf" "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          python scripts/fonts.py && python scripts/build.py
+        env: {FONT_DIR: "${{ runner.temp }}/font"}
+      - run: python -m unittest discover tests
+      - if: steps.c.outputs.new
+        run: |
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data site/font && git commit -m "이번 주 자료로 갱신" && git push
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: dist}
+      - id: d
+        uses: actions/deploy-pages@v4
