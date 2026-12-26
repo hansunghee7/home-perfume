@@ -81,6 +81,21 @@ def mentions(pattern, files):
     return sum(1 for *_, ls in lines(files) if re.search(pattern, "\n".join(ls)))
 
 
+HOMELY = re.compile("비누|세탁|빨래|이불|침구|셔츠")
+
+
+def facts(per, found, goods):
+    """질문 하나로는 보이지 않고, 향수 답변과 집 제품 답변을 겹쳐 봐야 나오는 숫자. 새 주마다 다시 센다."""
+    at_home = {s for _, mine in goods for s in mine}
+    alone = [f for f in found if not at_home & set(f["quote"]["scents"])]
+    # 비누향을 물은 질문은 비누를 말하는 것이 당연해서 뺀다
+    asked = [(q, "\n".join(ls)) for q, _, _, ls in lines(per) if "비누" not in q["text"]]
+    homely = [(q, t) for q, t in asked if HOMELY.search(t)]
+    say = [f for f in found if HOMELY.search(f["quote"]["text"]) and "비누" not in f["quote"]["question"]]
+    return dict(perfumes=len(found), goods=len(goods), overlap=len(found) - len(alone), alone=alone,
+                answers=sum(1 for _ in lines(per)), asked=len(asked), homely=len(homely), say=min(say, key=lambda f: len(f["quote"]["text"]), default=None))
+
+
 def build(raw):
     per, home = sorted(raw.glob("r_*.json")), sorted(raw.glob("h_*.json"))
     everyone = [x[3] for x in PERFUME + MORE]
@@ -122,11 +137,14 @@ def build(raw):
     rare = lambda p: dict(p, rare=[sum(set(p["shared"]) <= set(s) for s in all_), len(all_)])
     often = {x[0]: mentions(x[3], per) for x in PERFUME + MORE}
     week = max(p["perfume"]["quote"]["week"] for p in pairs)
-    return dict(source="GenRank.com", week=week, pairs=[rare(p) for p in pairs], perfumes=sorted(map(rare, back.values()), key=lambda p: -often[p["perfume"]["id"]]))
+    questions = {q["slug"]: q["text"] for q, *_ in lines(home + per)}
+    missing = [n for i, n, *_ in HOME if i not in {g["id"] for g, _ in goods}]
+    return dict(source="GenRank.com", week=week, answers=sum(1 for _ in lines(home + per)), questions=questions, missing=missing,
+                facts=facts(per, [*P.values(), *extra.values()], goods), pairs=[rare(p) for p in pairs], perfumes=sorted((dict(rare(p), often=often[p["perfume"]["id"]]) for p in back.values()), key=lambda p: -often[p["perfume"]["id"]]))
 
 
 if __name__ == "__main__":
-    d = build(ROOT / "raw")
+    d = build(ROOT / "raw/weekly")
     (ROOT / "data" / "pairs.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")
     for p in d["pairs"]:
         print(p["name"], "|", p["quote"] and p["quote"]["text"], "=>", p["perfume"]["name"], p["shared"], "|", p["perfume"]["quote"]["text"])

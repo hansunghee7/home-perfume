@@ -59,5 +59,16 @@ def main():
     print(d["week"], "짝", len(d["pairs"]))
 
 
+def run():
+    """새 답변을 못 받으면 까닭을 남긴다. 화면은 지난주 자료로 만들고 맨 위에 그 사실을 알린다."""
+    note = ROOT / "data/status.json"
+    note.unlink(missing_ok=True)
+    try:
+        main()
+    except (SystemExit, OSError, ValueError, KeyError) as e:
+        note.write_text(json.dumps(dict(failed=str(e)), ensure_ascii=False), "utf-8")
+        print(f"::warning::{e}")
+
+
 if __name__ == "__main__":
-    main()
+    run()

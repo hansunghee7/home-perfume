@@ -1,6 +1,65 @@
 {
  "source": "GenRank.com",
  "week": "2026-12-20",
+ "answers": 84,
+ "questions": {
+  "home-cleaning-best-fabric-softener": "향 오래가는 섬유유연제 추천해 줘",
+  "home-cleaning-best-laundry-detergent": "캡슐 세탁세제 좋은 거 추천해 줘",
+  "beauty-bath-best-general": "바디케어 브랜드 추천해 줘",
+  "beauty-bath-best-body-wash": "향이 오래 유지되는 바디워시 추천해 줘",
+  "beauty-haircare-best-general": "향 좋은 샴푸 추천해 줘",
+  "home-decor-best-lighting-candle": "향 좋은 캔들 브랜드 추천해 줘",
+  "beauty-fragrance-best-general": "남자 향수 인기 있는 거 추천해 줘",
+  "beauty-fragrance-best-niche-fragrance": "남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘",
+  "beauty-fragrance-best-scent-family": "은은한 비누향 향수 추천해 줘",
+  "beauty-fragrance-best-seasonal-fragrance": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+  "beauty-fragrance-best-seasonal-fragrance-2": "겨울에 어울리는 따뜻한 향수 추천해 줘",
+  "perfumes-someone-buying-first-fragrance-ko": "향수 입문자에게 좋은 향수는?",
+  "beauty-fragrance-best-perfume-types": "향이 오래가는 향수 추천해 줘",
+  "beauty-fragrance-best-solid-perfume": "휴대하기 좋은 고체 향수 추천해 줘"
+ },
+ "missing": [],
+ "facts": {
+  "perfumes": 33,
+  "goods": 11,
+  "overlap": 32,
+  "alone": [
+   {
+    "id": "wood-sage",
+    "name": "우드 세이지 앤 씨 솔트",
+    "brand": "조 말론 런던",
+    "quote": {
+     "text": "바다의 짠 기운과 세이지 허브향이 어우러져 과하지 않고 청량하여 데일리용으로 많이 추천됩니다.",
+     "scents": [
+      "바다",
+      "세이지"
+     ],
+     "model": "Naver AI Briefing",
+     "slug": "beauty-fragrance-best-seasonal-fragrance",
+     "question": "여름에 뿌리기 좋은 시원한 향수 추천해 줘",
+     "week": "2026-12-20"
+    }
+   }
+  ],
+  "answers": 48,
+  "asked": 42,
+  "homely": 16,
+  "say": {
+   "id": "warm-cotton",
+   "name": "웜 코튼",
+   "brand": "클린",
+   "quote": {
+    "text": "Warm Cotton — 갓 세탁한 면 시트 같은 포근하고 깨끗한 향이에요.",
+    "scents": [
+     "코튼"
+    ],
+    "model": "GPT-6 Luna",
+    "slug": "perfumes-someone-buying-first-fragrance-ko",
+    "question": "향수 입문자에게 좋은 향수는?",
+    "week": "2026-12-20"
+   }
+  }
+ },
  "pairs": [
   {
    "id": "downy",
@@ -452,7 +511,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 9
   },
   {
    "id": "aesop",
@@ -494,7 +554,8 @@
    "rare": [
     4,
     33
-   ]
+   ],
+   "often": 7
   },
   {
    "id": "kundal",
@@ -532,7 +593,8 @@
    "rare": [
     2,
     33
-   ]
+   ],
+   "often": 6
   },
   {
    "id": "aesop",
@@ -570,7 +632,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 6
   },
   {
    "id": "snuggle",
@@ -607,7 +670,8 @@
    "rare": [
     2,
     33
-   ]
+   ],
+   "often": 4
   },
   {
    "id": "pigeon",
@@ -644,7 +708,8 @@
    "rare": [
     5,
     33
-   ]
+   ],
+   "often": 4
   },
   {
    "id": "kundal",
@@ -683,7 +748,8 @@
    "rare": [
     2,
     33
-   ]
+   ],
+   "often": 3
   },
   {
    "id": "aesop",
@@ -724,7 +790,8 @@
    "rare": [
     4,
     33
-   ]
+   ],
+   "often": 3
   },
   {
    "id": "downy",
@@ -768,7 +835,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "persil",
@@ -806,7 +874,8 @@
    "rare": [
     6,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "aesop",
@@ -846,7 +915,8 @@
    "rare": [
     4,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "downy",
@@ -885,7 +955,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "persil",
@@ -923,7 +994,8 @@
    "rare": [
     6,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "persil",
@@ -961,7 +1033,8 @@
    "rare": [
     6,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "pigeon",
@@ -999,7 +1072,8 @@
    "rare": [
     5,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "downy",
@@ -1041,7 +1115,8 @@
    "rare": [
     2,
     33
-   ]
+   ],
+   "often": 2
   },
   {
    "id": "pigeon",
@@ -1078,7 +1153,8 @@
    "rare": [
     5,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "black-tea",
@@ -1106,7 +1182,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "hallabong",
@@ -1145,7 +1222,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "green-tea",
@@ -1176,7 +1254,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "figuier",
@@ -1216,7 +1295,8 @@
    "rare": [
     1,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "persil",
@@ -1254,7 +1334,8 @@
    "rare": [
     6,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "persil",
@@ -1293,7 +1374,8 @@
    "rare": [
     6,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "pigeon",
@@ -1330,7 +1412,8 @@
    "rare": [
     5,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "pigeon",
@@ -1368,7 +1451,8 @@
    "rare": [
     5,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "hallabong",
@@ -1406,7 +1490,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "hallabong",
@@ -1444,7 +1529,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "hallabong",
@@ -1482,7 +1568,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "aesop",
@@ -1520,7 +1607,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   },
   {
    "id": "aesop",
@@ -1558,8 +1646,8 @@
    "rare": [
     11,
     33
-   ]
+   ],
+   "often": 1
   }
- ],
- "new": []
+ ]
 }

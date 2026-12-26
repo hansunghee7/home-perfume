@@ -77,11 +77,40 @@ dt{color:var(--sub);font-size:13px;line-height:23px}
 .lost{max-width:420px;margin:0 auto;padding:96px 20px}
 .lost p{color:var(--sub);margin:8px 0 28px}
 
+.status{position:sticky;top:0;z-index:5;padding:11px 20px;background:var(--ink);color:#fff;font-size:14px;text-align:center}
+[hidden]{display:none!important}
+.nophoto{display:grid;place-items:center;aspect-ratio:4/5;padding:0 12px;background:var(--photo);color:var(--sub);font-size:13px;text-align:center}
+.result .top .nophoto{aspect-ratio:auto;height:min(32vh,300px)}.show .nophoto{height:100%;aspect-ratio:auto}
+.rest{padding:10px 20px;color:var(--sub);font-size:13px}
+.ask p a,.lead a{color:var(--ink)}
+.q{color:var(--sub);text-underline-offset:3px}
+.cards .q{display:inline-block;text-decoration:underline;padding:6px 10px;font-size:12px}
+.finds ul{margin-top:28px}
+.finds li{padding:24px 0;border-top:1px solid var(--line)}
+.finds li:first-child{border-top-color:var(--ink)}
+.finds strong{display:block;font:400 56px/1 Serif,"Noto Serif KR",serif;letter-spacing:-.03em}
+.finds i{font-style:normal;font-size:24px;color:var(--sub);letter-spacing:0;margin-left:3px}
+.finds h3{margin:14px 0 6px;font:400 20px/1.4 Serif,"Noto Serif KR",serif;letter-spacing:-.02em}
+.finds li>p{color:#3c3c3e;font-size:15px}
+.finds blockquote{margin-top:14px;font-size:15px}
+.finds .from{color:var(--sub);font-size:13px}
+.asked li{border-bottom:1px solid var(--line)}
+.asked a{display:block;padding:12px 0;font-size:15px;text-underline-offset:4px;text-decoration-color:#b9b9bc}
+.steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}
+.steps li{counter-increment:n;display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(n);font:400 20px/1.2 Serif,serif;flex:none;width:14px}
+.steps+h2,.also+h2{margin-top:44px}
+.also{margin:18px 0 0}
+
 @media(min-width:900px){
 .cards{grid-template-columns:repeat(5,1fr);gap:40px 1px;margin:32px 0 0}
-.cards small,.cards b,.cards span{padding:0 14px}.cards b{font-size:18px}
+.cards small,.cards b,.cards span{padding:0 14px}.cards .q{padding:6px 14px}.cards b{font-size:18px}
 .result figure{position:sticky;top:0;height:100vh}.result figcaption{padding-top:20px;font-size:14px}
 .more{padding:88px 40px 104px}
+.finds ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:40px}
+.finds li,.finds li:first-child{border-top-color:var(--ink)}
+.asked{columns:2;column-gap:40px}.asked li{break-inside:avoid}
+.also{grid-template-columns:repeat(3,1fr);gap:0 1px}
 h2{font-size:30px}
 .home{display:grid;grid-template-columns:1fr 1fr;height:100vh;min-height:640px}
 .home .show{display:block;min-height:0}

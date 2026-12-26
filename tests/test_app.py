@@ -36,6 +36,37 @@ class T(unittest.TestCase):
             k, n = p["rare"]
             self.assertTrue(1 <= k <= n and n >= len(D["perfumes"]), p["name"])
 
+    def test_api_error_is_told_on_screen(self):
+        """GenRank가 500을 보내면 자료는 그대로 두고 화면에 알릴 표시를 남긴다."""
+        import tempfile, urllib.error
+        from unittest import mock
+        import fetch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "data").mkdir()
+            old = (ROOT / "data/pairs.json").read_text("utf-8")
+            (root / "data/pairs.json").write_text(old, "utf-8")
+            err = urllib.error.HTTPError("u", 500, "x", {}, None)
+            with mock.patch.object(fetch, "ROOT", root), mock.patch.dict("os.environ", GENRANK_API_KEY="x"), mock.patch("urllib.request.urlopen", side_effect=err):
+                fetch.run()
+            self.assertIn("500", json.loads((root / "data/status.json").read_text("utf-8"))["failed"])
+            self.assertEqual((root / "data/pairs.json").read_text("utf-8"), old)
+        self.assertIn("'stuck' in document.body.dataset", (ROOT / "site/app.js").read_text("utf-8"))
+
+    def test_facts_add_up(self):
+        f = D["facts"]
+        self.assertEqual(f["overlap"] + len(f["alone"]), f["perfumes"])
+        self.assertLessEqual(f["homely"], f["asked"])
+        self.assertGreaterEqual(f["perfumes"], len(D["perfumes"]))
+
+    def test_every_quote_and_number_links_to_genrank(self):
+        for f in (ROOT / "dist").rglob("index.html"):
+            h = f.read_text("utf-8")
+            links = set(re.findall(r"genrank\.com/ko-kr/q/([a-z0-9-]+)", h))
+            self.assertTrue(links and links <= set(D["questions"]), f)
+        h = (ROOT / "dist/index.html").read_text("utf-8")
+        self.assertEqual(h.count('class="q"'), h.count("<blockquote>") + len(D["perfumes"]))
+
     def test_every_page_has_one_button_and_source(self):
         for f in (ROOT / "dist").rglob("index.html"):
             h = f.read_text("utf-8")
