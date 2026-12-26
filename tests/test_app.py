@@ -71,7 +71,16 @@ class T(unittest.TestCase):
     def test_every_page_has_one_button_and_source(self):
         for f in (ROOT / "dist").rglob("index.html"):
             h = f.read_text("utf-8")
-            self.assertEqual(h.count('class="btn"'), 1, f)
+            # 고르는 화면은 짝마다 버튼이 하나씩 있고, 고른 짝만 보인다
+            seen = re.split(r'(?=<div class="match")', h.split('<section class="basis">')[0])[1:] or [h]
+            for part in seen:
+                self.assertEqual(part.count('class="btn"'), 1, f)
+            self.assertEqual(h.count('class="btn"'), len(seen), f)
+            if len(seen) > 1:
+                self.assertIn(".match{display:none}", h, f)
+                self.assertEqual(len(re.findall(r'type="radio"[^>]* checked', h)), 1, f)
+                for i in re.findall(r'<div class="match" id="a-([^"]+)"', h):
+                    self.assertIn(f"main:has(#s-{i}:checked) #a-{i}{{display:block}}", h, f)
             self.assertIn("출처: ", h)
             self.assertNotIn("GENRANK_API_KEY", h)
             for img in re.findall(r'src="([^"]+\.jpg)"', h):
