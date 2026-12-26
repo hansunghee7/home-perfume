@@ -4,7 +4,10 @@ import html, json, os, pathlib, shutil, subprocess, sys, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = os.environ.get("SITE_URL", "").rstrip("/")
 GR = "https://www.genrank.com/ko-kr"
-SHOP = "https://www.coupang.com/np/search?q={q}"  # 제휴 주소를 쓰게 되면 이 줄만 바꾼다
+SHOP = "https://www.coupang.com/np/search?q={q}"
+PAID = ROOT / "data/shop.json"  # 향수 주소(id): 쿠팡 파트너스 화면에서 만든 제휴 링크. 없는 향수는 일반 검색으로 간다
+PAID = json.loads(PAID.read_text("utf-8")) if PAID.exists() else {}
+NOTICE = "이 화면은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 NAME = "집에서 고르는 향수"
 CHIP = {"꽃": "꽃향", "차": "차 향"}
 e = html.escape
@@ -108,7 +111,7 @@ def about(d):
         ("궁금한 향수가 있는데, 집에 있는 무엇과 비슷한지 알 수 있나요?", "네. 향수를 고르면 집에 있는 제품 중 향이 겹치는 것을 보여 드려요. 이번 주에는 향수 " + str(len(d["perfumes"])) + "개를 볼 수 있어요."),
         ("닮은 향수는 무엇을 보고 찾나요?", f"GenRank.com이 여러 AI에게 물어 모은 답변을 읽어요. 제품과 향수 설명에서 겹치는 향을 찾고, 드문 향이 겹칠수록 더 닮았다고 봐요. 지금은 {week_ko(d['week'])} 답변으로 제품 {n}개를 이었어요."),
         ("고른 제품과 향이 똑같은가요?", "똑같지는 않아요. 설명에 적힌 향이 겹치는 향수예요. AI가 말한 내용이라 실제 향과 다를 수 있어요."),
-    ]
+    ] + ([("쿠팡에서 사면 수수료를 받나요?", "네. 수수료 안내가 있는 화면에서 쿠팡으로 가서 사면 쿠팡 파트너스 활동으로 수수료를 받아요. 닮은 향수를 고르는 데에는 영향을 주지 않아요.")] if PAID else [])
 
 
 def said(q):
@@ -127,18 +130,24 @@ def photos(*two):
     return "".join(f'<figure><img src="../../img/{pic}.jpg" alt=""><figcaption>{e(name)}</figcaption></figure>' for pic, name in two)
 
 
+def buy(f):
+    """쿠팡 버튼. 제휴 링크면 수수료 안내를 버튼보다 먼저 보여 준다."""
+    paid = PAID.get(f["id"])
+    url = paid or SHOP.format(q=urllib.parse.quote(f"{full_name(f)} 향수"))
+    return f"""<div class="act">{f'<p class="paid">{NOTICE}</p>' if paid else ''}<a class="btn" href="{e(url)}" target="_blank" rel="{'sponsored ' if paid else ''}noopener">쿠팡에서 찾아보기 {ARROW}</a>"""
+
+
 def result(p, week):
     f = p["perfume"]
     full = full_name(f)
     pic = f"perfume-{f['id']}"
     mine = f"<h3>{e(p['name'])}</h3>{said(p['quote'])}" if p["quote"] else ""
-    url = SHOP.format(q=urllib.parse.quote(f"{full} 향수"))
     q, a = f"{p['name']}{particle(p['name'])} 비슷한 향의 향수는?", answer(p)
     body = f"""<main class="result"><div class="top">{photos((p['id'], p['name']), (pic, f['name']))}<a class="back" href="../../index.html">{BACK} 다시 고르기</a></div>
 <section class="found"><h1><small>{e(p['name'])}{particle(p['name'])} 닮은 향수</small>{e(f['brand']) + '<br>' if full != f['name'] else ''}{e(f['name'])}</h1>
-{both(p, 'home')}
-<div class="act"><a class="btn" href="{e(url)}" target="_blank" rel="noopener">쿠팡에서 찾아보기 {ARROW}</a>
-<p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div></section>
+{buy(f)}
+<p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div>
+{both(p, 'home')}</section>
 <section class="basis"><h2>{e(q)}</h2><p>{e(a)}</p><h2>AI가 이렇게 말했어요</h2>{mine}<h3>{e(full)}</h3>{said(f['quote'])}
 <p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요.</p></section></main>"""
     return page(f"{p['name']}{particle(p['name'])} 닮은 향수, {full} | {NAME}",
@@ -151,13 +160,12 @@ def reverse(p, week):
     f = p["perfume"]
     full, like = full_name(f), f"{p['name']}{particle(p['name'])}"
     q, a = f"{full} 향은 집에 있는 무엇과 비슷한가요?", f"{full}{'은' if particle(full) == '과' else '는'} {like} 닮았어요. {why(p)}"
-    url = SHOP.format(q=urllib.parse.quote(f"{full} 향수"))
     mine = f"<h3>{e(p['name'])}</h3>{said(p['quote'])}" if p["quote"] else ""
     body = f"""<main class="result"><div class="top">{photos((f"perfume-{f['id']}", f['name']), (p['id'], p['name']))}<a class="back" href="../../index.html#perfume">{BACK} 다른 향수 보기</a></div>
 <section class="found"><h1><small>{e(full)}, 집에 있는 것 중에는</small>{e(p['name'])}{particle(p['name'])} 닮았어요</h1>
-{both(p, 'perfume')}
-<div class="act"><a class="btn" href="{e(url)}" target="_blank" rel="noopener">쿠팡에서 찾아보기 {ARROW}</a>
-<p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div></section>
+{buy(f)}
+<p class="src"><span>AI 답변에서 찾았어요. 향이 똑같지는 않아요</span> 출처: <a href="{GR}/q/{f['quote']['slug']}">GenRank.com</a> · {week_ko(week)}</p></div>
+{both(p, 'perfume')}</section>
 <section class="basis"><h2>{e(q)}</h2><p>{e(a)}</p><h2>AI가 이렇게 말했어요</h2><h3>{e(full)}</h3>{said(f['quote'])}{mine}
 <p class="from">GenRank가 여러 AI에게 물어 모은 답변에서 두 제품에서 겹치는 향을 찾았어요. AI가 말한 내용이라 실제 향과 다를 수 있어요.</p></section></main>"""
     return page(f"{full} 향, 집에 있는 {like} 닮았어요 | {NAME}", f"{full}, 어떤 향일까요? 집에 있는 {like} {names(p['shared'])} 향이 겹쳐요.", f"perfume/{f['id']}/", "../../", body, f"perfume-{f['id']}",

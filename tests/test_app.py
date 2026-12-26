@@ -45,6 +45,18 @@ class T(unittest.TestCase):
             for img in re.findall(r'src="([^"]+\.jpg)"', h):
                 self.assertTrue((f.parent / img).resolve().exists(), img)
 
+    def test_paid_links_come_with_notice(self):
+        from build import NOTICE, PAID
+        self.assertEqual(len(PAID), len(set(PAID.values())), "같은 링크를 두 향수에 썼다")
+        for u in PAID.values():
+            self.assertRegex(u, r"^https://link\.coupang\.com/a/[A-Za-z0-9]+$")
+        for f in (ROOT / "dist").rglob("index.html"):
+            h = f.read_text("utf-8")
+            if "link.coupang.com" in h:
+                self.assertLess(h.index(NOTICE), h.index("link.coupang.com"), f)
+            else:
+                self.assertNotIn(NOTICE, h, f)
+
 
 if __name__ == "__main__":
     unittest.main()
